@@ -1,0 +1,27 @@
+application:
+  name: wger
+  pods:
+  - name: app
+    image: wger/apache:latest
+    path: /
+    servicePorts:
+    - 80
+    vars:
+      WGER_USE_GUNICORN: "True"
+      DJANGO_DB_ENGINE: django.db.backends.postgresql
+      DJANGO_DB_DATABASE: wger
+      DJANGO_DB_USER: wger
+      DJANGO_DB_PASSWORD: wger
+      DJANGO_DB_HOST: postgres.pod
+  - name: postgres
+    image: postgres:16-alpine
+    servicePorts:
+    - 5432
+    vars:
+      POSTGRES_DB: wger
+      POSTGRES_USER: wger
+      POSTGRES_PASSWORD: wger
+    volumes:
+    - name: wger-db
+      mountPath: /var/lib/postgresql/data
+      size: 10Gi
