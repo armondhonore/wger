@@ -2,7 +2,7 @@ application:
   name: wger
   pods:
   - name: app
-    image: wger/apache:latest
+    image: mirror.gcr.io/wger/apache:latest
     path: /
     servicePorts:
     - 80
@@ -14,7 +14,7 @@ application:
       DJANGO_DB_PASSWORD: wger
       DJANGO_DB_HOST: postgres.pod
   - name: postgres
-    image: postgres:16-alpine
+    image: mirror.gcr.io/library/postgres:16-alpine
     servicePorts:
     - 5432
     vars:
